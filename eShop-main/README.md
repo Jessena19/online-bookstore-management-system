@@ -1,140 +1,43 @@
-# E-SHOP project
+# Online Bookstore Management System
 
-## About
-Project simulates e-shop with functionalities:
+A Spring Boot + Thymeleaf e-commerce web application for an online bookstore. Users can browse books, manage a cart, place orders, and admins can manage the catalog.
 
-- Create, view new customers/users.
-- Create, view, update, delete items.
-- Add items to the basket.
-- View added items in the basket.
-- Place, delete, view orders.
+## ✨ Features
+- User signup, login, logout with Spring Security
+- Browse books by category, search, and filter
+- Shopping cart with add/update/remove items
+- Place orders and view order history
+- Admin dashboard to Add, Edit, Delete books
+- Responsive UI using Thymeleaf + Bootstrap
 
-## Technologies
-- Java
-- SpringBoot
-- SpringSecurity
-- SpringThymeleaf
-- JPA
-- MySQL
-- HTML
-- CSS
-- BootStrap
+## 🛠️ Tech Stack
+| Layer | Technology |
+| --- | --- |
+| Backend | Spring Boot, Spring MVC, Spring Data JPA, Spring Security |
+| Frontend | Thymeleaf, HTML5, CSS3, Bootstrap 5, JavaScript |
+| Database | MySQL / H2 |
+| Build Tool | Maven |
+| Java Version | 17+ |
 
-## Instructions how to use the project
-The project is written in JAVA programming language with Eclipse IDE.
+## 🚀 Run Locally
+```bash
+# 1. Clone the project
+git clone https://github.com/Jessena19/online-bookstore-management-system.git
+cd online-bookstore-management-system
 
-- First you need to import the project into your IDE by downloading or cloning it from GitHub.
+# 2. Update DB credentials in src/main/resources/application.properties
+spring.datasource.url=jdbc:mysql://localhost:3306/eshopdb
+spring.datasource.username=root
+spring.datasource.password=yourpassword
 
-- Check the application.properties file for more details regarding SpringBoot and MySQL database configuration: shema, url, port, username, password and etc.:
-
-spring.jpa.hibernate.ddl-auto=update
-
-spring.datasource.url=jdbc:mysql://localhost:3306/eshop
-
-spring.datasource.username=yourUserName
-
-spring.datasource.password=yourPassword
-
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-
-spring.jpa.show-sql: true
-
-- Create a database in MySQL workbench. 
-
-- To start the application, run it in your IDE as Spring Boot App and 
-
-- Execute the following SQL INSERT statements to create two new users: 
-
-First user `admin` with password `admin` and role `ADMIN`
-
-Second user `user` with password `user` and role `USER`
-
-```
-INSERT INTO `users` (`username`,`password`,`enabled`, `name`, `surname`, `address`)
-
-VALUES ('admin','$2a$12$8um7u23O.G0qOxGdWciMF.8W7vjJKeGVJAfHUT5xV9kEtV13U07Ze',1,'name','surname','address');
-
-INSERT INTO `users` (`username`,`password`,`enabled`, `name`, `surname`, `address`)
-
-VALUES ('user','$2a$12$4HJ/8/rd7woAb0gAB8FbxOr8i8T8eNq/1ynjPJtTMcQhC36NQ2gfS',1,'name','surname','address');
-
-INSERT INTO `roles` (`role_id`,`name`) VALUES (1, 'USER');
-
-INSERT INTO `roles` (`role_id`,`name`) VALUES (2, 'ADMIN');
-
-INSERT INTO `users_roles` (`user_id`, `role_id`) VALUES (1, 2); -- user admin has role ADMIN 
-
-INSERT INTO `users_roles` (`user_id`, `role_id`) VALUES (2, 1); -- user user has role USER
-```
-
-type in your browsers search field: localhost:8080/
-
-## Basic structure of the project
-### Entities: 
-#Item with its own Repository
-- id
-- name
-- description
-- price
-- photos
-
-#Order with its own Repository
-- id
-- CustomerId/user_id
-- TotalAmount
-
-#Basket with its own Repository
-- order_id
-- items_id
-
-#User with its own Repository
-- id
-- username
-- password
-- enabled
-- name
-- surname
-- address
-
-#UsersRoles with its own Repository
-- user_id
-- role_id
-
-#Role with its own Repository
-- role_id
-- name
-
-#SessionUser with its own Repository
-- id
-- user_id
-
-### DTO's:
-- itemDTO
-- userDTO
-- orderDTO
-
-### AUTHORITIES FOR USERS:
-- 1: `USER`
-- 2: `ADMIN`
-
-### CONTROLLERS: 
-#ItemController /Authority
-- Create /`ADMIN`
-- View /`ADMIN`/`USER`
-- Edit /`ADMIN`
-- Delete /`ADMIN`
-
-#OrderController /Authority
-- Create /`ADMIN`/`USER`
-- View /`ADMIN`/`USER`
-- View all /`ADMIN`
-- Edit /`ADMIN`
-- Delete /`ADMIN`
-
-#BasketController
-
-#LoggingController
-
-#UserController
-
-#MainController
+# 3. Run the application
+mvn spring-boot:run
+Open http://localhost:8080 in your browser.📁 Folder StructurejavascripteShop-main/
+├── src/main/java/com/eshop        # Controllers, Services, Entities, Repositories
+├── src/main/resources/
+│   ├── templates/                 # .html Thymeleaf pages
+│   ├── static/css/                # Stylesheets
+│   ├── static/js/                 # Scripts
+│   ├── static/img/                # Images
+│   └── application.properties
+└── pom.xml
